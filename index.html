@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET N°1 - Centro Educativo Técnico</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0   ;
+            padding: 0;
+            color: #333;
+            background-image:url('fondo cet.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+            
+    
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px; /* Márgenes laterales */
+        }
+        
+        header {
+            background-color:#00337a;;
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px; /* Márgenes laterales consistentes */
+        }
+        
+        header img {
+            height: 80px;
+
+        }
+        
+        nav {
+            display: flex;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 0 5px;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #004080;
+        }
+        
+        main {
+            background-color: rgba(0, 51, 102, 0.5);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            padding: 20px 40px; /* Márgenes internos consistentes */
+            max-width: 1200px;
+        }
+        
+        section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #022481;
+        }
+        h2{
+            color:white
+        }
+        h3{
+            color:rgb(0, 0, 0)
+        }
+        .btn {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #004080;
+            text-decoration: none;
+        }
+        
+        /* Estilos para la ventana de novedades */
+        .news-window {
+            position: fixed;
+            bottom: 20px;
+            right: 40px; /* Ajustado para coincidir con el margen general */
+            width: 350px;
+            background-color: rgba(255, 255, 255, 0.904);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .news-header {
+            background-color: #003366;
+            color: white;
+            padding: 2px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .news-title {
+            font-weight: bold;
+            margin: 0;
+        }
+        .news-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .news-control {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .news-content {
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .announcement {
+            background-color: #e6f2ff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #003366;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .announcement h3 {
+            margin-top: 0;
+            color: #003366;
+        }
+        
+        .announcement p {
+            margin-bottom: 5px;
+        }
+        
+        .minimized {
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .news-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 40px; /* Ajustado para coincidir con el margen general */
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+        
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px 40px; /* Márgenes consistentes */
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .creators {
+            font-size: 0.9em;
+            margin-top: 10px;
+            color: #cccccc;
+        }
+        
+        @media (max-width: 768px) {
+            .page-container, 
+            .header-content, 
+            main, 
+            footer {
+                padding: 0 20px;
+            }
+            
+            .news-window {
+                width: 90%;
+                right: 5%;
+                bottom: 10px;
+            }
+            
+            .news-toggle {
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <header>
+            <div class="header-content">
+                <img src="logoa.png" alt="Escudo del CET N°1">
+                <nav>
+                    <a href="#seccion1">Inicio</a>
+                    <a href="#seccion2">Especialidades</a>
+                    <a href="#seccion3">Contacto</a>
+                    <a href="360/index360.html">Visita Virtual</a>
+                    <a href="#seccion5">Proyectos compañeros</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section id="seccion1">
+                <h1>Bienvenidos al CET N°1</h1>
+                <p>El <strong>Centro Educativo Técnico N°1</strong> es una institución pública de educación secundaria técnica con una destacada trayectoria en la formación de profesionales técnicos. Ubicados en General Roca, Río Negro, ofrecemos una educación integral que combina conocimientos científicos, tecnológicos y prácticos.</p>
+                <p>Nuestro enfoque educativo promueve el desarrollo de competencias profesionales, el trabajo en equipo, la responsabilidad social y el pensamiento crítico, preparando a nuestros estudiantes para su inserción laboral o para la continuación de estudios superiores.</p>
+                <h3>Proceso de Admisión</h3>
+                <p>El ingreso a primer año se realiza mediante preinscripción online, seguida de una etapa de nivelación. Los aspirantes pueden acceder al <a href="#cuadernillo" class="btn">cuadernillo de nivelación</a> para prepararse adecuadamente.</p>
+            </section>
+
+            <section id="seccion4">
+                <h1>Visita Virtual</h1>
+                <p>Explore nuestras instalaciones a través de nuestra <strong>visita virtual 360°</strong>, que le permitirá conocer la infraestructura del establecimiento, talleres y espacios educativos como si estuviera aquí.</p>
+                <p>Esta herramienta es especialmente útil para futuros estudiantes y sus familias, permitiéndoles familiarizarse con nuestro entorno educativo antes de su visita presencial.</p>
+                <a href="360/index360.html" target="_blank" class="btn">Entrada Virtual</a>
+            </section>
+
+            <section id="seccion2">
+                <h1>Oferta Educativa</h1>
+                <p>Nuestro plan de estudios incluye un ciclo básico técnico común y especializaciones a partir de cuarto año en las siguientes modalidades:</p>
+                
+                <h3>Técnico en Informática Profesional y Personal</h3>
+                <p>Formación en:</p>
+                <ul>
+                    <li>Desarrollo de software y aplicaciones</li>
+                    <li>Redes y conectividad</li>
+                    <li>Hardware y mantenimiento de equipos</li>
+                    <li>Sistemas operativos y bases de datos</li>
+                </ul>
+                
+                <h3>Técnico en Equipos e Instalaciones Electromecánicas</h3>
+                <p>Formación en:</p>
+                <ul>
+                    <li>Mecanizado y procesos de fabricación</li>
+                    <li>Automatización industrial</li>
+                    <li>Electricidad y electrónica aplicada</li>
+                    <li>Mantenimiento predictivo y preventivo</li>
+                </ul>
+            </section>
+
+            <section id="cuadernillo">
+                <h1>Material de Nivelación</h1>
+                <p>Los aspirantes a primer año pueden descargar el cuadernillo de nivelación que contiene los contenidos básicos necesarios para iniciar su formación técnica:</p>
+                <a href="https://cet1roca.edu.ar/cuadernillo" target="_blank" class="btn">Descargar Cuadernillo</a>
+            </section>
+
+            <section id="seccion3">
+                <h1>Contacto Institucional</h1>
+                <p><strong>Dirección:</strong> La Pampa 1020, General Roca, Río Negro</p>
+                <p><strong>Teléfono:</strong> (0298) 42-3523</p>
+                 <p><strong>Facebook:</strong> <a href="https://www.facebook.com/Cet01GeneralRocaRN/?locale=es_LA">Cet 1 Roca</a>  </p>
+                <p><strong>Email:</strong> <a href="mailto:cet1@educacion.rionegro.gov.ar">cet1@educacion.rionegro.gov.ar</a></p>
+                <p><strong>Horario de atención:</strong> 7:30 a. m. - 11:50 a. m. ---  13:30 p. m. - 17:45 p. m.</p>
+            </section>
+
+             <section id="seccion5">
+             <h3>Otros proyectos de estudiantes</h3>
+      <ul>
+        <li>Grupo ALOIC: <a href="https://sites.google.com/view/antipanicbutton/inicio"> Aplicación de boton Anti-panico </a> </li>
+        <li>Grupo MLD <a href="https://matetrucho.github.io/superdupertupperchatbotcomida/">InfoReces ChatBot Recetas deliciosas para tus comidas del día </a></li>
+       
+             </section>
+        </main>
+
+        <!-- Ventana de Novedades -->
+        <div class="news-window">
+            <div class="news-header" onclick="toggleNewsWindow()">
+                <h2 class="news-title">Novedades y Eventos</h2>
+                <div class="news-controls">
+                    <button class="news-control minimize-btn">−</button>
+                    <button class="news-control close-btn" onclick="closeNewsWindow(event)">×</button>
+                </div>
+            </div>
+            <div class="news-content">
+                <div class="announcement">
+                    <h3>Venta de Material Educativo</h3>
+                    <p>La cooperadora escolar pone a disposición libros, fotocopias y guías de estudio para todos los cursos.</p>
+                </div>
+                
+                <div class="announcement">
+                    <h3>Jornada de ExpoEnet</h3>
+                    <p>Asiste a la muestra de los proyectos que realizaron los estudiantes del Cet  durante todo este año lectivo 2025 a puertas abiertas de Informatica y Mecanica.</p>
+                    <p><strong> Fecha: </strong > 16 de diciembre </p>
+                </div>
+                
+                <div class="announcement">
+                    <h3>Taller de Mantenimiento</h3>
+                    <p>Nuestros alumnos de Mecánica ofrecen servicio gratuito de mantenimiento de bicicletas.</p>
+                    <p><strong>Horario:</strong> Viernes de 17:00 a 19:00 hs.</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="news-toggle" id="newsToggle" onclick="showNewsWindow()">📢</button>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 Centro Educativo Técnico N°1 - General Roca, Río Negro</p>
+                <div class="creators">
+                    <p>Sitio desarrollado por: Gonzalo Martinez  y Esteban Gallegos</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Función para alternar la ventana de novedades (minimizar/expandir)
+        function toggleNewsWindow() {
+            const newsWindow = document.querySelector('.news-window');
+            newsWindow.classList.toggle('minimized');
+            
+            // Actualizar el botón de minimizar
+            const minimizeBtn = document.querySelector('.minimize-btn');
+            if (newsWindow.classList.contains('minimized')) {
+                minimizeBtn.textContent = '+';
+            } else {
+                minimizeBtn.textContent = '−';
+            }
+            
+            // Ocultar el botón de toggle si la ventana está visible
+            document.getElementById('newsToggle').style.display = 'none';
+        }
+        
+        // Función para cerrar completamente la ventana
+        function closeNewsWindow(event) {
+            event.stopPropagation(); // Evitar que el evento se propague al header
+            document.querySelector('.news-window').style.display = 'none';
+            
+            document.getElementById('newsToggle').style.display = 'flex';
+        }
+        
+        // Función para mostrar la ventana cuando se hace clic en el botón de toggle
+        function showNewsWindow() {
+            const newsWindow = document.querySelector('.news-window');
+            newsWindow.style.display = 'block';
+            newsWindow.classList.remove('minimized');
+            document.querySelector('.minimize-btn').textContent = '−';
+            document.getElementById('newsToggle').style.display = 'none';
+        }
+        
+        // Mostrar el botón de toggle si la ventana está cerrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const newsWindow = document.querySelector('.news-window');
+            const newsToggle = document.getElementById('newsToggle');
+            
+            // Verificar si la ventana está visible inicialmente
+            newsToggle.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
